@@ -42,7 +42,7 @@ bindkey '^?' backward-delete-char
 export DISABLE_UPDATE_PROMPT=true
 
 # BREW_PREFIX, z, heroku autocomplete live in homebrew/brew.darwin.zsh.
-# GPG_TTY and zsh-syntax-highlighting live in zsh/zshrc.symlink.
+# GPG_TTY and zsh-syntax-highlighting live in zsh/zshrc.
 
 # 1Password GitHub Integration
 # https://developer.1password.com/docs/cli/shell-plugins/github/

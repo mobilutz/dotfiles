@@ -74,8 +74,11 @@ script/bootstrap
 This will symlink the appropriate files in `.dotfiles` to your home directory.
 Everything is configured and tweaked within `~/.dotfiles`.
 
-The main file you'll want to change right off the bat is `zsh/zshrc.symlink`,
+The main file you'll want to change right off the bat is `zsh/zshrc`,
 which sets up a few paths that'll be different on your particular machine.
+`~/.zshrc` itself is not a symlink but a one-line file that sources it, so
+lines that installers append to `~/.zshrc` stay on that machine instead of
+landing in this repo.
 
 `dot` is a simple script that installs some dependencies, sets sane macOS
 defaults, and so on. Tweak this script, and occasionally run `dot` from

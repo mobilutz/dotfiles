@@ -31,7 +31,7 @@ OS-suffixed file over a `uname` guard inside a shared one.
 
 ## Shell Loading Order
 
-Defined in `zsh/zshrc.symlink`:
+Defined in `zsh/zshrc`:
 1. Powerlevel10k instant prompt
 2. Oh My Zsh framework init
 3. `~/.localrc` (machine-specific secrets/env vars, not committed)
