@@ -242,7 +242,7 @@ done
 unset _syntax_highlighting
 
 # Added by the Postman CLI installer
-export PATH='/Users/ll/.local/bin':"$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Keep relative entries like ./bin out of PATH. Runs once now and again before
 # every prompt, after mise's hook, so lines installers append below this one and
