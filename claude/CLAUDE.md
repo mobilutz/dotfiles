@@ -34,3 +34,5 @@ NEVER write scratch files (curl output, header dumps, cookie jars, log copies, e
 ## Planing
 
 - put plans in <project-dir>/.claude/plans
+
+@~/.dotfiles/claude/CLAUDE.local.md

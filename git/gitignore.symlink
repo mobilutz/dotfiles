@@ -39,3 +39,5 @@ vendor/bundle
 # AI
 .claude
 .claude/*
+
+**/.claude/settings.local.json

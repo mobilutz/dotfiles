@@ -89,6 +89,7 @@ cask 'domzilla-caffeine'
 cask 'dropbox'
 cask 'evernote'
 cask 'exifrenamer'
+cask 'figma'
 cask 'filemon'
 # cask 'firefox' # I am not using firefox anymore - problems with i.e. unifi webpage
 cask 'flux-app' # Screen color temperatur controller
@@ -134,6 +135,7 @@ cask 'rectangle'
 # cask 'roblox' # 2026-10-15 not using roblox anymore
 cask 'rsyncui'
 cask 'sequel-ace'
+cask 'session-manager-plugin'
 cask 'signal'
 cask 'sonos'
 # cask 'sourcetree'
