@@ -96,9 +96,9 @@ cask 'flux-app' # Screen color temperatur controller
 cask 'fmail3' # Fastmail Client
 cask 'font-meslo-lg-nerd-font'
 # cask 'franz' # Using whatsapp cask directly
-cask 'fujitsu-scansnap-home'
 cask 'github'
 cask 'gpg-suite-no-mail'
+# cask 'hermes-desktop'
 cask 'hiddenbar'
 cask 'httpie-desktop'
 cask 'istat-menus'
@@ -112,6 +112,7 @@ cask 'maczip'
 cask 'marta' # Two-pane file manager, config in marta/ topic
 cask 'michaelvillar-timer'
 cask 'microsoft-auto-update'
+cask 'microsoft-copilot'
 cask 'microsoft-excel'
 cask 'microsoft-outlook'
 cask 'microsoft-powerpoint'
@@ -134,6 +135,7 @@ cask 'raspberry-pi-imager'
 cask 'rectangle'
 # cask 'roblox' # 2026-10-15 not using roblox anymore
 cask 'rsyncui'
+cask 'scansnap-home'
 cask 'sequel-ace'
 cask 'session-manager-plugin'
 cask 'signal'
