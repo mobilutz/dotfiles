@@ -9,7 +9,7 @@ up into the main areas I used (Ruby, git, system libraries, and so on), so I
 structured the project accordingly.
 
 If you're interested in the philosophy behind why projects like these are
-awesome, you might want to [read my post on the
+awesome, you might want to [read Zach Holmans post on the
 subject](https://zachholman.com/2010/08/dotfiles-are-meant-to-be-forked/).
 
 ## topical
