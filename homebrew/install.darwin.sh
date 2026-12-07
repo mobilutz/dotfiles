@@ -6,7 +6,8 @@
 # using Homebrew.
 
 # Check for Homebrew
-if test ! $(which brew)
+# not just `which brew`: a terminal opened before the install lacks it on PATH
+if [ ! -x /opt/homebrew/bin/brew ] && ! command -v brew >/dev/null 2>&1
 then
   echo "  Installing Homebrew for you."
 

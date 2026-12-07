@@ -16,4 +16,5 @@ private/
 
 Brewfile.lock.json
 dotfiles.initialized
+hostname.initialized
 *.code-workspace
