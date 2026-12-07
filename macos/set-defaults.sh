@@ -151,6 +151,12 @@ done
 # (0 = nothing, 1 = change input source, 2 = emoji & symbols, 3 = dictation)
 defaults write com.apple.HIToolbox AppleFnUsageType -int 2
 
+# Input source shortcuts off: Alfred's hotkey is ⌃Space, which macOS also uses
+# for "select previous input source" (60); ⌃⌥Space is "select next" (61)
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 '{enabled = 0; value = {type = standard; parameters = (32, 49, 262144);};}'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 '{enabled = 0; value = {type = standard; parameters = (32, 49, 786432);};}'
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
 # Trackpad: enable tap to click for this user and for the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
