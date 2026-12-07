@@ -1,0 +1,44 @@
+#!/bin/sh
+#
+# Links private files (linked into this tree by script/link-private) to the
+# places outside the dotfiles where their apps expect them. bin/dot runs this
+# right after link-private. A missing source is skipped (no private repo yet);
+# a real file at the target is replaced only when it is identical, otherwise
+# the script prints a diff hint and leaves it alone.
+
+DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
+
+# <file in this tree>|<target, relative to $HOME>
+LINKS="
+1password/agent.local.toml|.config/1Password/ssh/agent.toml
+aws/config.local|.aws/config
+openlogi/config.local.toml|.config/openlogi/config.toml
+"
+
+echo "$LINKS" | while IFS='|' read -r rel target
+do
+  [ -n "$rel" ] || continue
+  src="$DOTFILES_ROOT/$rel"
+  dst="$HOME/$target"
+
+  [ -e "$src" ] || continue
+
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]
+  then
+    continue
+  fi
+
+  if [ -e "$dst" ] || [ -L "$dst" ]
+  then
+    if ! cmp -s "$dst" "$src"
+    then
+      echo "  [WARN] ~/$target differs from $rel, compare: diff $dst $src"
+      continue
+    fi
+  fi
+
+  mkdir -p "$(dirname "$dst")"
+  chmod 700 "$(dirname "$dst")"
+  ln -sfn "$src" "$dst"
+  echo "  [ OK ] linked ~/$target"
+done
