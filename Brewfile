@@ -69,7 +69,7 @@ brew 'zsh-autosuggestions'
 brew 'zsh-syntax-highlighting'
 
 cask '1password'
-# cask '1password-cli'
+cask '1password-cli' # op: zshrc.local, npm auth, smtp-test read op:// references
 cask 'alfred' # Alfred Settings are stored in Synology Drive -> Documents/MacSettings/AlfredApp
 cask 'anydesk'
 cask 'betterdisplay'

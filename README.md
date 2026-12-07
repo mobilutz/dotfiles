@@ -93,7 +93,7 @@ filename says who it is for and `ls`/`grep` can find it.
 
 **After**
 
-- [ ] 1Password: sign in, **Settings → Developer → Set up the SSH Agent** (key names: yes, edit SSH config: no)
+- [ ] 1Password: sign in, **Settings → Developer → Set up the SSH Agent** (key names: yes, edit SSH config: no) and **Integrate with 1Password CLI**
 - [ ] New terminal: `ssh-add -l` lists your keys
 - [ ] Clone the private repo into `~/.dotfiles/private`, then run `dot`
 - [ ] Import GPG signing keys (see the private repo's README)
@@ -108,10 +108,9 @@ filename says who it is for and `ls`/`grep` can find it.
 
 ### unattended install
 
-`script/bootstrap` normally asks for the git identity and what to do about
-each conflicting dotfile. Set `DOTFILES_NONINTERACTIVE=1` and it answers both
-from the environment instead - this is how a Raspberry Pi gets provisioned
-over ssh:
+Set `DOTFILES_NONINTERACTIVE=1` and `script/bootstrap` asks nothing and takes
+the git identity from the environment - this is how a Raspberry Pi gets
+provisioned over ssh:
 
 ```sh
 git clone https://dot.lengemann.net ~/.dotfiles
@@ -122,8 +121,7 @@ GIT_AUTHOREMAIL="you@example.com" \
 ```
 
 `GIT_SIGNINGKEY` is optional; without it the generated `~/.gitconfig.local`
-has no signing key and leaves commit signing off. Conflicting dotfiles are
-overwritten rather than prompted for.
+has no signing key and leaves commit signing off.
 
 ## private config
 
