@@ -879,6 +879,19 @@ defaults write com.apple.messageshelper.MessageController SOInputLineSettings -d
 # Disable continuous spell checking
 defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "continuousSpellCheckingEnabled" -bool false
 
+###############################################################################
+# Hidden Bar                                                                  #
+###############################################################################
+
+# Which icons are hidden is not stored here: ⌘-drag them left of the separator
+defaults write com.dwarvesv.minimalbar isAutoHide -bool true
+defaults write com.dwarvesv.minimalbar numberOfSecondForAutoHide -int 10
+defaults write com.dwarvesv.minimalbar isAutoStart -bool true
+defaults write com.dwarvesv.minimalbar areSeparatorsHidden -bool true
+defaults write com.dwarvesv.minimalbar useFullStatusBarOnExpandEnabled -bool true
+defaults write com.dwarvesv.minimalbar alwaysHiddenSectionEnabled -bool false
+defaults write com.dwarvesv.minimalbar isShowPreferences -bool false
+
 
 
 
@@ -902,6 +915,7 @@ for app in "Activity Monitor" \
 	"Safari" \
 	"SizeUp" \
 	"Spectacle" \
+	"Hidden Bar" \
 	"SystemUIServer" \
 	"Transmission" \
 	"Tweetbot" \
