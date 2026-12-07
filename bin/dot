@@ -80,7 +80,7 @@ if [ -d "$DOTZSH/private/.git" ]; then
 	git -C $DOTZSH/private pull
 	$DOTZSH/script/link-private
 	# private files that act outside the dotfiles tree
-	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/1password/install.darwin.sh
+	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/script/link-outside
 	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/network/trust-ca.darwin.sh
 	# installers that waited for their private config on a new Mac: run once
 	if [ "$DOTFILES_OS" = "darwin" ]; then
