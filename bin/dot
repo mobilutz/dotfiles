@@ -121,6 +121,7 @@ if [ ${freshInstall} = 'true' ]; then
 	# Install software
 	echo "› script/install"
 	$DOTZSH/script/install
+	touch "${dotfilesDirectory}/dotfiles.initialized"
 fi
 
 # Update claude-code only; -C $HOME ignores any project-local mise.toml
