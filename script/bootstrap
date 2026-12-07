@@ -288,6 +288,8 @@ install_dotfiles
 
 # bin/dot knows what a dependency is on each platform
 info "installing dependencies"
+# pipefail: report dot's failure, not the always-successful output loop's
+set -o pipefail
 if source bin/dot | while read -r data; do info "$data"; done
 then
   success "dependencies installed"
