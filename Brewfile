@@ -80,9 +80,7 @@ cask 'cisdem-duplicate-finder'
 cask 'cleanmymac'
 cask 'claude'
 # claude-code -> use mise
-cask 'colorpicker-materialdesign'
 cask 'cyberduck'
-cask 'diffmerge'
 cask 'displaylink'
 cask 'docker-desktop'
 cask 'domzilla-caffeine'
@@ -90,7 +88,6 @@ cask 'dropbox'
 cask 'evernote'
 cask 'exifrenamer'
 cask 'figma'
-cask 'filemon'
 # cask 'firefox' # I am not using firefox anymore - problems with i.e. unifi webpage
 cask 'flux-app' # Screen color temperatur controller
 cask 'fmail3' # Fastmail Client
@@ -110,7 +107,6 @@ cask 'logitune'
 cask 'macmediakeyforwarder' # Music button on keyboard handling
 cask 'maczip'
 cask 'marta' # Two-pane file manager, config in marta/ topic
-cask 'michaelvillar-timer'
 cask 'microsoft-auto-update'
 cask 'microsoft-copilot'
 cask 'microsoft-excel'
@@ -120,7 +116,6 @@ cask 'microsoft-teams'
 cask 'microsoft-word'
 cask 'minecraft'
 cask 'mongodb-compass'
-cask 'mqtt-explorer'
 # cask 'openlogi' # 2026-10-15 not needed right now, using logi-options+ and logitune
 cask 'opera'
 # cask 'osxfuse' # Does not work with macOS >= 14
