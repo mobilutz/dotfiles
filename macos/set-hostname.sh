@@ -13,9 +13,12 @@
 #
 # None of this really matters in the big scheme of things, but it bothered me.
 #
-# On a fresh install bin/dot runs this once, and it asks for a new name first
-# (Enter keeps the current one). DOTFILES_HOSTNAME sets it without asking;
-# DOTFILES_NONINTERACTIVE=1 skips the question.
+# On a fresh install bin/dot runs this, and it asks for a new name first
+# (Enter keeps the current one). Asked once only: hostname.initialized
+# remembers it, even if the fresh install has to be rerun. DOTFILES_HOSTNAME
+# sets it without asking; DOTFILES_NONINTERACTIVE=1 skips the question.
+
+asked_marker="$(cd "$(dirname "$0")/.." && pwd -P)/hostname.initialized"
 
 set_all_names () {
   sudo scutil --set ComputerName "$1"
@@ -25,11 +28,12 @@ set_all_names () {
 }
 
 new_hostname="$DOTFILES_HOSTNAME"
-if [ -z "$new_hostname" ] && [ "$DOTFILES_NONINTERACTIVE" != "1" ] && [ -r /dev/tty ]
+if [ -z "$new_hostname" ] && [ ! -f "$asked_marker" ] && [ "$DOTFILES_NONINTERACTIVE" != "1" ] && [ -r /dev/tty ]
 then
   # via /dev/tty: bootstrap pipes dot's output, so stdout is not the terminal
   printf "Hostname for this Mac (now %s, Enter keeps it): " "$(scutil --get ComputerName)" > /dev/tty
   read -r new_hostname < /dev/tty
+  touch "$asked_marker"
 fi
 
 if [ -n "$new_hostname" ]
