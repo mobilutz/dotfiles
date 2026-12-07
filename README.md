@@ -77,6 +77,8 @@ Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
 even though the setting applies; check with `sudo systemsetup -gettimezone`.
 
 Sign in to the App Store first, the `mas` entries in the `Brewfile` need it.
+Open the **App Store** app and click **Sign In** at the bottom of the sidebar
+(or **Store → Sign In**). Apple blocks `mas signin`, so this cannot be scripted.
 
 Then run this:
 
@@ -88,7 +90,7 @@ script/bootstrap
 
 On macOS `dot` also accepts the Xcode license once `mas` has installed Xcode,
 and trusts every third-party tap the `Brewfile` names, so `brew bundle` can
-load them. You are asked for your password for both.
+load them. The license step asks for your password.
 
 This will symlink the appropriate files in `.dotfiles` to your home directory.
 Everything is configured and tweaked within `~/.dotfiles`.
