@@ -82,13 +82,14 @@ if [ ${pullOnly} = 'true' ]; then
 fi
 
 if [ "$DOTFILES_OS" = "darwin" ]; then
-	# Ask for the password once: cask installers (e.g. Microsoft Office) each need
-	# sudo, and their downloads outlast sudo's 5 minute timeout. Output goes to
-	# /dev/null so the loop never holds bootstrap's output pipe open.
-	sudo -v
-	while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done >/dev/null 2>&1 &
-
 	if [ ${freshInstall} = 'true' ]; then
+		# Ask for the password once: on a fresh Mac many cask installers (e.g.
+		# Microsoft Office) need sudo, and their downloads outlast sudo's 5 minute
+		# timeout. Later runs rarely need sudo, so they don't ask up front. Output
+		# goes to /dev/null so the loop never holds bootstrap's output pipe open.
+		sudo -v
+		while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done >/dev/null 2>&1 &
+
 		# Set macOS hostname
 		echo "› setup-hostname"
 		$DOTZSH/macos/set-hostname.sh
