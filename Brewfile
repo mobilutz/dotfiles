@@ -109,7 +109,7 @@ cask 'knockknock'
 # cask 'logitune' # is the an open source solution???
 # cask 'macdown' # Deprecated
 cask 'macmediakeyforwarder' # Music button on keyboard handling
-cask 'maczip'
+# cask 'maczip' # 2026-12-07 download 404, Homebrew cask outdated
 cask 'marta' # Two-pane file manager, config in marta/ topic
 # cask 'michaelvillar-timer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
 cask 'microsoft-auto-update'
