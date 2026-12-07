@@ -182,3 +182,13 @@ if command -v mise >/dev/null 2>&1; then
 	echo "› mise prune claude-code"
 	mise -C $HOME prune claude-code
 fi
+
+# Snapshot of the macOS settings into the private repo, one folder per Mac;
+# its git diff shows what changed since the last commit there
+if [ "$DOTFILES_OS" = "darwin" ] && [ -d "$DOTZSH/private/.git" ]; then
+	echo "› settings snapshot"
+	$DOTZSH/macos/defaults-snapshot.darwin.sh "$DOTZSH/private/macos/defaults/$(scutil --get LocalHostName)"
+	if [ -n "$(git -C $DOTZSH/private status --porcelain -- macos/defaults)" ]; then
+		echo "  macOS settings changed: git -C ~/.dotfiles/private diff -- macos/defaults"
+	fi
+fi
