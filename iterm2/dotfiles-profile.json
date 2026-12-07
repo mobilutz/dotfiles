@@ -1,0 +1,11 @@
+{
+  "Profiles": [
+    {
+      "Name": "dotfiles",
+      "Guid": "B5286CD2-EEEB-42E5-88EE-0D74CD25F95D",
+      "Normal Font": "MesloLGLNFM-Regular 11",
+      "Custom Locale": "en_US.UTF-8",
+      "Set Local Environment Vars": 2
+    }
+  ]
+}
