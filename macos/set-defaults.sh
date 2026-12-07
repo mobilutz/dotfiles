@@ -466,7 +466,8 @@ defaults write com.apple.dock show-recents -bool false
 #defaults write com.apple.dock showLaunchpadGestureEnabled -int 0
 
 # Reset Launchpad, but keep the desktop wallpaper intact
-find "${HOME}/Library/Application Support/Dock" -name "*-*.db" -maxdepth 1 -delete
+# the folder does not exist yet on a fresh Mac
+[ -d "${HOME}/Library/Application Support/Dock" ] && find "${HOME}/Library/Application Support/Dock" -maxdepth 1 -name "*-*.db" -delete
 
 # Add iOS & Watch Simulator to Launchpad
 sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app" "/Applications/Simulator.app"
@@ -540,6 +541,7 @@ defaults write com.apple.WindowManager EnableStandardClickToShowDesktop 0
 # Always show Safari's "URL display" tab in the lower left on mouseover. Strangely
 # like, everyone and their LLMs on the internet thinks this is ShowStatusBar, but
 # it's not.
+# Needs Full Disk Access for the terminal app, Safari's prefs are sandboxed.
 defaults write com.apple.Safari ShowOverlayStatusBar -bool true
 
 # # Hide Safari’s sidebar in Top Sites
@@ -643,10 +645,9 @@ defaults write com.apple.mail AddressesIncludeNameOnPasteboard -bool false
 
 # Hide Spotlight tray-icon (and subsequent helper)
 #sudo chmod 600 /System/Library/CoreServices/Search.bundle/Contents/MacOS/Search
-# Disable Spotlight indexing for any volume that gets mounted and has not yet
-# been indexed before.
+# /.Spotlight-V100 is protected by SIP on current macOS, so a global exclusion
+# for /Volumes is no longer possible.
 # Use `sudo mdutil -i off "/Volumes/foo"` to stop indexing any volume.
-sudo defaults write /.Spotlight-V100/VolumeConfiguration Exclusions -array "/Volumes"
 # Change indexing order and disable some search results
 # Yosemite-specific search results (remove them if you are using macOS 10.9 or older):
 # 	MENU_DEFINITION
