@@ -73,6 +73,7 @@ cask '1password'
 cask 'alfred' # Alfred Settings are stored in Synology Drive -> Documents/MacSettings/AlfredApp
 cask 'anydesk'
 cask 'betterdisplay'
+cask 'blip'
 cask 'brave-browser'
 # cask 'bruno' # Postman Alternative - 2026-10-15 not used
 # cask 'chatall' # Is not working
@@ -80,9 +81,9 @@ cask 'cisdem-duplicate-finder'
 cask 'cleanmymac'
 cask 'claude'
 # claude-code -> use mise
-cask 'colorpicker-materialdesign'
+# cask 'colorpicker-materialdesign' # 2026-10-12 disabled by Homebrew, fails Gatekeeper check
 cask 'cyberduck'
-cask 'diffmerge'
+# cask 'diffmerge' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
 cask 'displaylink'
 cask 'docker-desktop'
 cask 'domzilla-caffeine'
@@ -90,7 +91,7 @@ cask 'dropbox'
 cask 'evernote'
 cask 'exifrenamer'
 cask 'figma'
-cask 'filemon'
+# cask 'filemon' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
 # cask 'firefox' # I am not using firefox anymore - problems with i.e. unifi webpage
 cask 'flux-app' # Screen color temperatur controller
 cask 'fmail3' # Fastmail Client
@@ -110,7 +111,7 @@ cask 'logitune'
 cask 'macmediakeyforwarder' # Music button on keyboard handling
 cask 'maczip'
 cask 'marta' # Two-pane file manager, config in marta/ topic
-cask 'michaelvillar-timer'
+# cask 'michaelvillar-timer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
 cask 'microsoft-auto-update'
 cask 'microsoft-copilot'
 cask 'microsoft-excel'
@@ -120,7 +121,7 @@ cask 'microsoft-teams'
 cask 'microsoft-word'
 cask 'minecraft'
 cask 'mongodb-compass'
-cask 'mqtt-explorer'
+# cask 'mqtt-explorer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check; use mas 'MQTT Explorer'
 # cask 'openlogi' # 2026-10-15 not needed right now, using logi-options+ and logitune
 cask 'opera'
 # cask 'osxfuse' # Does not work with macOS >= 14
