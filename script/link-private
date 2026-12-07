@@ -82,7 +82,7 @@ link () {
 }
 
 git -C "$PRIVATE" ls-files --cached --others --exclude-standard |
-  grep -v -e '^README.local.md$' -e '^\.gitignore$' -e '^\.claude/plans/' |
+  grep -v -e '^README.local.md$' -e '^\.gitignore$' -e '^\.claude/plans/' -e '^macos/defaults/' |
   while read -r rel
   do
     link "$rel"
