@@ -89,7 +89,7 @@ filename says who it is for and `ls`/`grep` can find it.
   ~/.dotfiles/script/bootstrap
   ```
 
-- [ ] Answer: git name, git email, password (once), hostname
+- [ ] Answer: password (once), hostname. Git name and email come with the private repo
 
 **After**
 
