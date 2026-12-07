@@ -79,6 +79,19 @@ if [ -d "$DOTZSH/private/.git" ]; then
 	echo "› git pull (private)"
 	git -C $DOTZSH/private pull
 	$DOTZSH/script/link-private
+	# *.symlink files that arrived after bootstrap (e.g. with the private repo)
+	# get their ~/.name link; existing files and links are left alone
+	for src in $(find -H "$DOTZSH" -maxdepth 2 -name '*.symlink' -not -path '*.git*'); do
+		name="$(basename "${src%.symlink}")"
+		case "$name" in
+			*.darwin) [ "$DOTFILES_OS" = "darwin" ] || continue; name="${name%.darwin}" ;;
+			*.linux)  [ "$DOTFILES_OS" = "linux" ]  || continue; name="${name%.linux}" ;;
+		esac
+		if [ ! -e "$HOME/.$name" ] && [ ! -L "$HOME/.$name" ]; then
+			ln -s "$src" "$HOME/.$name"
+			echo "  [ OK ] linked ~/.$name"
+		fi
+	done
 	# private files that act outside the dotfiles tree
 	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/script/link-outside
 	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/network/trust-ca.darwin.sh
