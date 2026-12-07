@@ -73,6 +73,7 @@ cask '1password'
 cask 'alfred' # Alfred Settings are stored in Synology Drive -> Documents/MacSettings/AlfredApp
 cask 'anydesk'
 cask 'betterdisplay'
+cask 'blip'
 cask 'brave-browser'
 # cask 'bruno' # Postman Alternative - 2026-10-15 not used
 # cask 'chatall' # Is not working
