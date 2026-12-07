@@ -147,6 +147,10 @@ done
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
 
+# Globe/fn key shows Emoji & Symbols instead of switching the input source
+# (0 = nothing, 1 = change input source, 2 = emoji & symbols, 3 = dictation)
+defaults write com.apple.HIToolbox AppleFnUsageType -int 2
+
 # Trackpad: enable tap to click for this user and for the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
