@@ -74,6 +74,8 @@ if [ -d "$DOTZSH/private/.git" ]; then
 	echo "› git pull (private)"
 	git -C $DOTZSH/private pull
 	$DOTZSH/script/link-private
+	# links private files that live outside the dotfiles tree
+	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/1password/install.darwin.sh
 fi
 
 # For unattended fleet updates: take the new files, install nothing
