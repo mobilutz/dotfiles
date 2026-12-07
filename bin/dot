@@ -188,6 +188,16 @@ if command -v mise >/dev/null 2>&1; then
 	mise -C $HOME prune claude-code
 fi
 
+# Private hooks: every private/<topic>/dot.local.sh runs on each dot run (they
+# must be idempotent); what they do stays in the private repo
+if [ "$DOTFILES_OS" = "darwin" ] && [ -d "$DOTZSH/private/.git" ]; then
+	for hook in "$DOTZSH"/private/*/dot.local.sh; do
+		[ -f "$hook" ] || continue
+		echo "› private hook $(basename "$(dirname "$hook")")"
+		sh "$hook" || echo "  [WARN] $hook failed"
+	done
+fi
+
 # Snapshot of the macOS settings into the private repo, one folder per Mac;
 # its git diff shows what changed since the last commit there
 if [ "$DOTFILES_OS" = "darwin" ] && [ -d "$DOTZSH/private/.git" ]; then

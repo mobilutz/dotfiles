@@ -43,6 +43,7 @@ brew 'mas'
 # brew 'minio' # Deprecated, it is a S3 compatible storage server
 # brew 'minikube'
 brew 'mise'
+brew 'openssl@3' # mise Rubies link against it; brew cleanup removed it once as unneeded
 # brew 'n' # -> use mise
 # brew 'ncftp' # not really needed, but maybe in the future
 # brew 'node' # -> use mise
