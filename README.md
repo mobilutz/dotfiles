@@ -63,62 +63,47 @@ filename says who it is for and `ls`/`grep` can find it.
 
 ## install
 
-On macOS, first give your terminal app Full Disk Access. Without it
-`macos/set-defaults.sh` cannot write Safari's sandboxed preferences:
+### new Mac: checklist
 
-1. Open **System Settings → Privacy & Security → Full Disk Access**, or jump
-   there with:
+**Before**
 
-   ```sh
-   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
-   ```
+- [ ] Terminal → Full Disk Access: open the pane, drag Terminal from the Dock into the list, restart Terminal
 
-2. Drag the terminal app's icon from the Dock (or Finder) into the list, or
-   switch it on if it is already listed. The **+** file dialog does not show
-   Terminal under Applications: it lives in
-   `/System/Applications/Utilities/Terminal.app` (press **⌘⇧G** in the dialog
-   to enter the path)
-3. Quit and reopen the terminal app, the permission only applies to new processes
+  ```sh
+  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+  ```
 
-There is no command to grant it: macOS only allows this in System Settings.
+- [ ] App Store: sign in (bottom of the sidebar)
+- [ ] Command Line Tools: click **Install** in the dialog, wait until done
 
-Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
+  ```sh
+  xcode-select --install
+  ```
 
-`systemsetup` prints `### Error:-99 ... InternetServices.m` on current macOS
-even though the setting applies; check with `sudo systemsetup -gettimezone`.
+**Run**
 
-Sign in to the App Store first, the `mas` entries in the `Brewfile` need it.
-Open the **App Store** app and click **Sign In** at the bottom of the sidebar
-(or **Store → Sign In**). Apple blocks `mas signin`, so this cannot be scripted.
+- [ ] Clone and bootstrap
 
-A fresh Mac has no `git` yet: the first `git clone` opens a dialog to install
-the Command Line Tools. Install them, then run the clone again. Or start it
-up front with `xcode-select --install`.
+  ```sh
+  git clone https://dot.lengemann.net ~/.dotfiles
+  ~/.dotfiles/script/bootstrap
+  ```
 
-Then run this:
+- [ ] Answer: git name, git email, password (once), hostname
 
-```sh
-git clone https://dot.lengemann.net ~/.dotfiles
-cd ~/.dotfiles
-script/bootstrap
-```
+**After**
 
-On macOS `dot` also accepts the Xcode license once `mas` has installed Xcode,
-and trusts every third-party tap the `Brewfile` names, so `brew bundle` can
-load them. The license step asks for your password.
+- [ ] 1Password: sign in, **Settings → Developer → Set up the SSH Agent** (key names: yes, edit SSH config: no)
+- [ ] New terminal: `ssh-add -l` lists your keys
+- [ ] Clone the private repo into `~/.dotfiles/private`, then run `dot`
+- [ ] Import GPG signing keys (see the private repo's README)
 
-This will symlink the appropriate files in `.dotfiles` to your home directory.
-Everything is configured and tweaked within `~/.dotfiles`.
+### good to know
 
-The main file you'll want to change right off the bat is `zsh/zshrc.symlink`,
-which sets up a few paths that'll be different on your particular machine.
-
-`dot` is a simple script that installs some dependencies, sets sane macOS
-defaults, and so on. Tweak this script, and occasionally run `dot` from
-time to time to keep your environment fresh and up-to-date. You can find
-this script in `bin/`. On macOS it drives Homebrew and the `Brewfile`; on
-Linux it drives apt and `linux/packages.txt`. `dot --pull-only` just pulls
-the repo, for unattended fleet updates.
+- `dot` keeps everything up to date: Homebrew, the `Brewfile`, every `install.sh`. `dot --pull-only` only pulls
+- `systemsetup` prints `Error:-99`: harmless, the setting still applies
+- Full Disk Access granted too late: reopen Terminal, run `macos/set-defaults.sh`
+- A cask fails in `brew bundle`: comment it out in the `Brewfile` with date and reason
 
 ### unattended install
 
@@ -151,11 +136,7 @@ linked to `ssh/config.darwin`, which sends every host to the 1Password SSH
 agent and includes the host entries from the private repo
 (`ssh/config.local`). zsh points `SSH_AUTH_SOCK` at the same agent.
 
-On a new Mac, after the first `dot` run has installed 1Password:
-
-1. Sign in to 1Password and switch on **Settings → Developer → Use the SSH Agent**
-2. Open a new terminal, `ssh-add -l` lists the keys from 1Password
-3. Clone the private repo over SSH into `~/.dotfiles/private` and run `dot`
+New Mac: see the **After** steps in the install checklist.
 
 ## bugs
 
