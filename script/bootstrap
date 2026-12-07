@@ -55,25 +55,25 @@ export DOTFILES_OS
 echo ''
 
 info () {
-  printf "\r  [ ${blue}..${clear} ] ${1}\n"
+  printf "\r  [ ${blue}..${clear} ] %b\n" "$1"
 }
 
 user () {
-  printf "\r  [ ${yellow}??${clear} ] ${1}\n"
+  printf "\r  [ ${yellow}??${clear} ] %b\n" "$1"
 }
 
 success () {
-  printf "\r\033[2K  [ ${green}OK${clear} ] ${1}\n"
+  printf "\r\033[2K  [ ${green}OK${clear} ] %b\n" "$1"
 }
 
 fail () {
-  printf "\r\033[2K  [${red}FAIL${clear}] ${1}\n"
+  printf "\r\033[2K  [${red}FAIL${clear}] %b\n" "$1"
   echo ''
   exit
 }
 
 warn () {
-  printf "\r  [${magenta}WARN${clear}] ${1}\n"
+  printf "\r  [${magenta}WARN${clear}] %b\n" "$1"
 }
 
 # Everything that names a local binary or app lives in ~/.gitconfig.local, not
