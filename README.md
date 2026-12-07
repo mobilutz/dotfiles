@@ -101,6 +101,7 @@ filename says who it is for and `ls`/`grep` can find it.
 ### good to know
 
 - `dot` keeps everything up to date: Homebrew, the `Brewfile`, every `install.sh`. `dot --pull-only` only pulls
+- Existing dotfiles in `~` are overwritten on the first run (e.g. the `.zshrc` from Oh My Zsh), later runs move them to `<file>.backup`. No questions asked
 - `systemsetup` prints `Error:-99`: harmless, the setting still applies
 - Full Disk Access granted too late: reopen Terminal, run `macos/set-defaults.sh`
 - A cask fails in `brew bundle`: comment it out in the `Brewfile` with date and reason

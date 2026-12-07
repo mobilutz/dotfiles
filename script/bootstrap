@@ -138,91 +138,38 @@ setup_gitconfig () {
 }
 
 
+# An existing file is overwritten on the first run (a fresh machine only has
+# defaults, e.g. the .zshrc Oh My Zsh just wrote) and in non-interactive runs.
+# Later runs move it to <file>.backup (timestamped if that name is taken).
 link_file () {
   local src=$1 dst=$2
 
-  local overwrite= backup= skip=
-  local action=
-
-  if [ -f "$dst" -o -d "$dst" -o -L "$dst" ]
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]
   then
+    success "already linked $dst"
+    return
+  fi
 
-    if [ "$overwrite_all" == "false" ] && [ "$backup_all" == "false" ] && [ "$skip_all" == "false" ]
-    then
-
-      local currentSrc="$(readlink $dst)"
-
-      if [ "$currentSrc" == "$src" ]
-      then
-
-        skip=true;
-
-      else
-
-        user "File already exists: $dst ($(basename "$src")), what do you want to do?\n\
-        [s]kip, [S]kip all, [o]verwrite, [O]verwrite all, [b]ackup, [B]ackup all?"
-        read -n 1 action
-
-        case "$action" in
-          o )
-            overwrite=true;;
-          O )
-            overwrite_all=true;;
-          b )
-            backup=true;;
-          B )
-            backup_all=true;;
-          s )
-            skip=true;;
-          S )
-            skip_all=true;;
-          * )
-            ;;
-        esac
-
-      fi
-
-    fi
-
-    overwrite=${overwrite:-$overwrite_all}
-    backup=${backup:-$backup_all}
-    skip=${skip:-$skip_all}
-
-    if [ "$overwrite" == "true" ]
+  if [ -e "$dst" ] || [ -L "$dst" ]
+  then
+    if [ "$DOTFILES_NONINTERACTIVE" = "1" ] || [ ! -f "$DOTFILES_ROOT/dotfiles.initialized" ]
     then
       rm -rf "$dst"
       success "removed $dst"
-    fi
-
-    if [ "$backup" == "true" ]
-    then
-      mv "$dst" "${dst}.backup"
-      success "moved $dst to ${dst}.backup"
-    fi
-
-    if [ "$skip" == "true" ]
-    then
-      success "skipped $src"
+    else
+      local backup="${dst}.backup"
+      [ -e "$backup" ] || [ -L "$backup" ] && backup="${dst}.backup.$(date +%Y%m%d%H%M%S)"
+      mv "$dst" "$backup"
+      success "moved $dst to $backup"
     fi
   fi
 
-  if [ "$skip" != "true" ]  # "false" or empty
-  then
-    ln -s "$1" "$2"
-    success "linked $1 to $2"
-  fi
+  ln -s "$src" "$dst"
+  success "linked $src to $dst"
 }
 
 install_dotfiles () {
   info 'installing dotfiles'
-
-  local overwrite_all=false backup_all=false skip_all=false
-
-  # Nobody is there to answer the per-file prompt on a fleet of Pis
-  if [ "$DOTFILES_NONINTERACTIVE" = "1" ]
-  then
-    overwrite_all=true
-  fi
 
   for src in $(find -H "$DOTFILES_ROOT" -maxdepth 2 -name '*.symlink' -not -path '*.git*')
   do
