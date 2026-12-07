@@ -76,6 +76,19 @@ Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
 `systemsetup` prints `### Error:-99 ... InternetServices.m` on current macOS
 even though the setting applies; check with `sudo systemsetup -gettimezone`.
 
+Also on macOS, install Xcode and accept its license before bootstrapping.
+The `Brewfile` installs Xcode via `mas` too, but on a fresh Mac that comes
+too late: once Xcode is there, every `brew` command fails with
+`You have not agreed to the Xcode license` until the license is accepted.
+
+1. Sign in to the App Store (the `mas` entries in the `Brewfile` need it anyway)
+2. Install Xcode from the App Store
+3. Accept the license:
+
+   ```sh
+   sudo xcodebuild -license accept
+   ```
+
 Then run this:
 
 ```sh
