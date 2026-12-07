@@ -173,6 +173,10 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 
 	# in case a newer Xcode came with the bundle
 	accept_xcode_license
+
+	# app settings imported once per Mac (the script remembers), also on Macs
+	# whose first run happened before the import existed
+	$DOTZSH/rectangle/install.darwin.sh
 else
 	echo "› apt-get update"
 	if [ "$(id -u)" = "0" ]; then
