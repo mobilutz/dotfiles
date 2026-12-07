@@ -1,4 +1,6 @@
 *.local.*
+# private files without an extension after .local, e.g. ssh/config.local
+*.local
 !*.local.*.example
 !*.local.example
 tmp
