@@ -138,8 +138,9 @@ setup_gitconfig () {
 }
 
 
-# An existing file is moved to <file>.backup (a timestamp is added if that is
-# taken) instead of asking; non-interactive runs overwrite it.
+# An existing file is overwritten on the first run (a fresh machine only has
+# defaults, e.g. the .zshrc Oh My Zsh just wrote) and in non-interactive runs.
+# Later runs move it to <file>.backup (timestamped if that name is taken).
 link_file () {
   local src=$1 dst=$2
 
@@ -151,7 +152,7 @@ link_file () {
 
   if [ -e "$dst" ] || [ -L "$dst" ]
   then
-    if [ "$DOTFILES_NONINTERACTIVE" = "1" ]
+    if [ "$DOTFILES_NONINTERACTIVE" = "1" ] || [ ! -f "$DOTFILES_ROOT/dotfiles.initialized" ]
     then
       rm -rf "$dst"
       success "removed $dst"
