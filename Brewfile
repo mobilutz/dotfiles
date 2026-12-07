@@ -105,8 +105,8 @@ cask 'httpie-desktop'
 cask 'istat-menus'
 cask 'iterm2'
 cask 'knockknock'
-cask 'logi-options+'
-cask 'logitune'
+# cask 'logi-options+' # using openlogi
+# cask 'logitune' # is the an open source solution???
 # cask 'macdown' # Deprecated
 cask 'macmediakeyforwarder' # Music button on keyboard handling
 cask 'maczip'
@@ -122,7 +122,7 @@ cask 'microsoft-word'
 cask 'minecraft'
 cask 'mongodb-compass'
 # cask 'mqtt-explorer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check; use mas 'MQTT Explorer'
-# cask 'openlogi' # 2026-10-15 not needed right now, using logi-options+ and logitune
+cask 'openlogi' # instead of logi-options+ and logitune
 cask 'opera'
 # cask 'osxfuse' # Does not work with macOS >= 14
 cask 'path-finder'
