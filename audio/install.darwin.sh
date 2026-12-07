@@ -5,6 +5,13 @@
 
 DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
+# The config comes from the private repo, which a new Mac only gets after the
+# first dot run; bin/dot runs this installer again once it is there
+if [ ! -r "${AUDIO_CONF:-$DOTFILES_ROOT/audio/audio.local.conf}" ]; then
+  echo "  - audio: no audio/audio.local.conf yet, installs once the private repo is linked"
+  exit 0
+fi
+
 . "$DOTFILES_ROOT/audio/config.sh"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"

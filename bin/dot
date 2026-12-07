@@ -82,6 +82,11 @@ if [ -d "$DOTZSH/private/.git" ]; then
 	# private files that act outside the dotfiles tree
 	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/1password/install.darwin.sh
 	[ "$DOTFILES_OS" = "darwin" ] && $DOTZSH/network/trust-ca.darwin.sh
+	# installers that waited for their private config on a new Mac: run once
+	if [ "$DOTFILES_OS" = "darwin" ]; then
+		[ -r "$DOTZSH/network/network.local.conf" ] && [ ! -f "$HOME/Library/LaunchAgents/com.user.dnsswitch.plist" ] && $DOTZSH/network/install.darwin.sh
+		[ -r "$DOTZSH/audio/audio.local.conf" ] && [ ! -f "$HOME/Library/LaunchAgents/com.user.fix-usb-audio.plist" ] && $DOTZSH/audio/install.darwin.sh
+	fi
 fi
 
 # For unattended fleet updates: take the new files, install nothing
