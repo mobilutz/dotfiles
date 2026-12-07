@@ -63,7 +63,19 @@ filename says who it is for and `ls`/`grep` can find it.
 
 ## install
 
-Run this:
+On macOS, first give your terminal app Full Disk Access. Without it
+`macos/set-defaults.sh` cannot write Safari's sandboxed preferences and
+`systemsetup` fails with `Error:-99`, so the timezone and restart-on-freeze
+settings are skipped:
+
+1. Open **System Settings → Privacy & Security → Full Disk Access**
+2. Click **+** and add your terminal app (e.g. `/Applications/Utilities/Terminal.app`),
+   or switch it on if it is already listed
+3. Quit and reopen the terminal app, the permission only applies to new processes
+
+Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
+
+Then run this:
 
 ```sh
 git clone https://github.com/mobilutz/dotfiles.git ~/.dotfiles
