@@ -98,7 +98,7 @@ up front with `xcode-select --install`.
 Then run this:
 
 ```sh
-git clone https://github.com/mobilutz/dotfiles.git ~/.dotfiles
+git clone https://dot.lengemann.net ~/.dotfiles
 cd ~/.dotfiles
 script/bootstrap
 ```
@@ -128,7 +128,7 @@ from the environment instead - this is how a Raspberry Pi gets provisioned
 over ssh:
 
 ```sh
-git clone https://github.com/mobilutz/dotfiles.git ~/.dotfiles
+git clone https://dot.lengemann.net ~/.dotfiles
 DOTFILES_NONINTERACTIVE=1 \
 GIT_AUTHORNAME="Your Name" \
 GIT_AUTHOREMAIL="you@example.com" \

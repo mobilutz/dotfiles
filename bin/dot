@@ -65,6 +65,11 @@ fi
 
 export DOTZSH=$HOME/.dotfiles
 
+# A clone via the short URL keeps it as origin; pull from GitHub directly
+if [ "$(git -C $DOTZSH remote get-url origin)" = "https://dot.lengemann.net" ]; then
+	git -C $DOTZSH remote set-url origin https://github.com/mobilutz/dotfiles.git
+fi
+
 # Update dotfiles themselves
 echo "› git pull"
 git -C $DOTZSH pull
