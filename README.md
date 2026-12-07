@@ -91,6 +91,10 @@ Sign in to the App Store first, the `mas` entries in the `Brewfile` need it.
 Open the **App Store** app and click **Sign In** at the bottom of the sidebar
 (or **Store → Sign In**). Apple blocks `mas signin`, so this cannot be scripted.
 
+A fresh Mac has no `git` yet: the first `git clone` opens a dialog to install
+the Command Line Tools. Install them, then run the clone again. Or start it
+up front with `xcode-select --install`.
+
 Then run this:
 
 ```sh

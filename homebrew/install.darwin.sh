@@ -10,7 +10,9 @@ if test ! $(which brew)
 then
   echo "  Installing Homebrew for you."
 
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  # NONINTERACTIVE: its "Press RETURN" prompt is invisible behind bootstrap's
+  # output pipe; sudo is already cached by bin/dot
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 fi
 
