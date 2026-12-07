@@ -138,10 +138,21 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 		sort -u |
 		xargs brew trust --tap
 
+	# Xcode on its own first: once it exists every brew command fails until the
+	# license is accepted, so it must not land in the middle of the full bundle
+	if grep -q "^mas 'Xcode'" $DOTZSH/Brewfile && [ ! -d /Applications/Xcode.app ]; then
+		echo "› install Xcode"
+		if ! grep -E "^brew 'mas'|^mas 'Xcode'" $DOTZSH/Brewfile | brew bundle --file=-; then
+			echo "Xcode install failed: sign in to the App Store, then run dot again"
+			exit 1
+		fi
+		accept_xcode_license
+	fi
+
 	echo "› brew bundle"
 	brew bundle --file $DOTZSH/Brewfile
 
-	# mas installs Xcode during the bundle on a fresh Mac
+	# in case a newer Xcode came with the bundle
 	accept_xcode_license
 else
 	echo "› apt-get update"
