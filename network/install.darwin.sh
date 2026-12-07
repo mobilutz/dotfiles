@@ -5,6 +5,13 @@
 
 DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
+# The config comes from the private repo, which a new Mac only gets after the
+# first dot run; bin/dot runs this installer again once it is there
+if [ ! -r "${NETWORK_CONF:-$DOTFILES_ROOT/network/network.local.conf}" ]; then
+  echo "  - network: no network/network.local.conf yet, installs once the private repo is linked"
+  exit 0
+fi
+
 . "$DOTFILES_ROOT/network/config.sh"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
