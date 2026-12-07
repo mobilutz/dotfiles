@@ -129,6 +129,19 @@ overwritten rather than prompted for.
 Machine-specific secrets and identity (`*.local.*` files) are gitignored here
 and versioned in a separate private repo, kept in sync across my machines.
 
+## ssh keys (macOS)
+
+Private SSH keys live only in 1Password, never on disk. `~/.ssh/config` is
+linked to `ssh/config.darwin`, which sends every host to the 1Password SSH
+agent and includes the host entries from the private repo
+(`ssh/config.local`). zsh points `SSH_AUTH_SOCK` at the same agent.
+
+On a new Mac, after the first `dot` run has installed 1Password:
+
+1. Sign in to 1Password and switch on **Settings → Developer → Use the SSH Agent**
+2. Open a new terminal, `ssh-add -l` lists the keys from 1Password
+3. Clone the private repo over SSH into `~/.dotfiles/private` and run `dot`
+
 ## bugs
 
 I want this to work for everyone; that means when you clone it down it should

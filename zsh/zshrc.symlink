@@ -117,7 +117,8 @@ zstyle :omz:plugins:ssh-agent quiet yes
 # zsh-autosuggestions is the custom clone script/bootstrap makes on both.
 if [[ $DOTFILES_OS == darwin ]]
 then
-  plugins=(brew git heroku ruby ssh-agent vscode yarn z zsh-autosuggestions)
+  # no ssh-agent here: macOS uses the 1Password SSH agent, see 1password/ssh-agent.darwin.zsh
+  plugins=(brew git heroku ruby vscode yarn z zsh-autosuggestions)
 else
   plugins=(git ruby ssh-agent z zsh-autosuggestions)
 fi
