@@ -97,6 +97,17 @@ cd ~/.dotfiles
 script/bootstrap
 ```
 
+Homebrew only loads formulae and casks from third-party taps you trust. On a
+fresh Mac `brew bundle` stops with `Refusing to load formula ... from untrusted
+tap`. Trust the taps the `Brewfile` uses, then run `dot` again:
+
+```sh
+brew trust --tap puma/puma heroku/brew github/gh darrylmorley/whatcable
+dot
+```
+
+When you add a tap to the `Brewfile`, add it to this list too.
+
 This will symlink the appropriate files in `.dotfiles` to your home directory.
 Everything is configured and tweaked within `~/.dotfiles`.
 
