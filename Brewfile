@@ -124,6 +124,7 @@ cask 'mongodb-compass'
 # cask 'mqtt-explorer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check; use mas 'MQTT Explorer'
 cask 'openlogi' # instead of logi-options+ and logitune
 cask 'opera'
+cask 'obsidian' # Markdown viewer/editor
 # cask 'osxfuse' # Does not work with macOS >= 14
 cask 'path-finder'
 cask 'postgres-app'
