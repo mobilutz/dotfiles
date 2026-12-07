@@ -1,9 +1,9 @@
 #!/bin/sh
 #
-# iTerm2: installs the "dotfiles" Dynamic Profile (taken from the old Mac's
-# profile: Nerd Font for the p10k icons, colors, en_US.UTF-8 locale, keys,
-# scrollback) and makes it the default, plus a few app-wide settings.
-# Deliberately not set here: AI features and the Python API server.
+# iTerm2: installs the "dotfiles" Dynamic Profile and makes it the default.
+# It only sets what a new Mac needs: the Nerd Font for the p10k icons (the
+# font comes from the Brewfile) and the en_US.UTF-8 locale, without which
+# iTerm asks about a missing UNIX locale. Everything else stays iTerm default.
 
 DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 SRC="$DOTFILES_ROOT/iterm2/dotfiles-profile.json"
@@ -15,18 +15,4 @@ mkdir -p "$DIR"
 cp "$SRC" "$DIR/dotfiles.json"
 
 defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "$GUID"
-
-# app-wide behaviour
-defaults write com.googlecode.iterm2 PromptOnQuit -bool false
-defaults write com.googlecode.iterm2 QuitWhenAllWindowsClosed -bool false
-defaults write com.googlecode.iterm2 TabViewType -int 1
-defaults write com.googlecode.iterm2 UseLionStyleFullscreen -bool false
-defaults write com.googlecode.iterm2 AllowClipboardAccess -bool true
-for key in NSAutomaticCapitalizationEnabled NSAutomaticDashSubstitutionEnabled \
-    NSAutomaticPeriodSubstitutionEnabled NSAutomaticQuoteSubstitutionEnabled \
-    NSAutomaticSpellingCorrectionEnabled
-do
-  defaults write com.googlecode.iterm2 "$key" -bool false
-done
-
-echo "  ✓ iTerm2: default profile \"dotfiles\" and app settings, applies to new windows"
+echo "  ✓ iTerm2 default profile: dotfiles (Nerd Font, en_US.UTF-8), new windows use it"
