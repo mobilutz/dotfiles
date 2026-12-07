@@ -67,7 +67,7 @@ filename says who it is for and `ls`/`grep` can find it.
 
 **Before**
 
-- [ ] Terminal → Full Disk Access: open the pane, drag Terminal from the Dock into the list, restart Terminal
+- [ ] Full Disk Access for **iTerm and Terminal**: open the pane, drag both apps into the list, restart them. Without it `op` (1Password CLI) and `set-defaults.sh` fail silently
 
   ```sh
   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
