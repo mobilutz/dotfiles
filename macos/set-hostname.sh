@@ -12,6 +12,37 @@
 # toss into `dot` anyway.
 #
 # None of this really matters in the big scheme of things, but it bothered me.
+#
+# On a fresh install bin/dot runs this once, and it asks for a new name first
+# (Enter keeps the current one). DOTFILES_HOSTNAME sets it without asking;
+# DOTFILES_NONINTERACTIVE=1 skips the question.
+
+set_all_names () {
+  sudo scutil --set ComputerName "$1"
+  sudo scutil --set LocalHostName "$1"
+  sudo scutil --set HostName "$1"
+  echo "Hostname set to $1"
+}
+
+new_hostname="$DOTFILES_HOSTNAME"
+if [ -z "$new_hostname" ] && [ "$DOTFILES_NONINTERACTIVE" != "1" ] && [ -r /dev/tty ]
+then
+  # via /dev/tty: bootstrap pipes dot's output, so stdout is not the terminal
+  printf "Hostname for this Mac (now %s, Enter keeps it): " "$(scutil --get ComputerName)" > /dev/tty
+  read -r new_hostname < /dev/tty
+fi
+
+if [ -n "$new_hostname" ]
+then
+  case "$new_hostname" in
+    *[!A-Za-z0-9-]*|-*)
+      echo "Hostname '$new_hostname' not set: use letters, digits and hyphens only"
+      exit 0
+      ;;
+  esac
+  set_all_names "$new_hostname"
+  exit 0
+fi
 
 hostname=$(scutil --get LocalHostName)
 
