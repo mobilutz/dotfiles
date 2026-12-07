@@ -66,10 +66,21 @@ filename says who it is for and `ls`/`grep` can find it.
 On macOS, first give your terminal app Full Disk Access. Without it
 `macos/set-defaults.sh` cannot write Safari's sandboxed preferences:
 
-1. Open **System Settings → Privacy & Security → Full Disk Access**
-2. Click **+** and add your terminal app (e.g. `/Applications/Utilities/Terminal.app`),
-   or switch it on if it is already listed
+1. Open **System Settings → Privacy & Security → Full Disk Access**, or jump
+   there with:
+
+   ```sh
+   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+   ```
+
+2. Drag the terminal app's icon from the Dock (or Finder) into the list, or
+   switch it on if it is already listed. The **+** file dialog does not show
+   Terminal under Applications: it lives in
+   `/System/Applications/Utilities/Terminal.app` (press **⌘⇧G** in the dialog
+   to enter the path)
 3. Quit and reopen the terminal app, the permission only applies to new processes
+
+There is no command to grant it: macOS only allows this in System Settings.
 
 Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
 
