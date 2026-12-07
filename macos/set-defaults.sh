@@ -151,9 +151,9 @@ done
 # (0 = nothing, 1 = change input source, 2 = emoji & symbols, 3 = dictation)
 defaults write com.apple.HIToolbox AppleFnUsageType -int 2
 
-# Input source shortcuts off: Alfred's hotkey is ⌃Space, which macOS also uses
-# for "select previous input source" (60); ⌃⌥Space is "select next" (61)
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 '{enabled = 0; value = {type = standard; parameters = (32, 49, 262144);};}'
+# Input sources: Alfred's hotkey is ⌃Space, so "select previous input source"
+# (60) moves to ⌃⌘Space (1310720 = ⌃ + ⌘) and "select next" (61) is off
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 '{enabled = 1; value = {type = standard; parameters = (32, 49, 1310720);};}'
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 '{enabled = 0; value = {type = standard; parameters = (32, 49, 786432);};}'
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
