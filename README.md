@@ -64,9 +64,7 @@ filename says who it is for and `ls`/`grep` can find it.
 ## install
 
 On macOS, first give your terminal app Full Disk Access. Without it
-`macos/set-defaults.sh` cannot write Safari's sandboxed preferences and
-`systemsetup` fails with `Error:-99`, so the timezone and restart-on-freeze
-settings are skipped:
+`macos/set-defaults.sh` cannot write Safari's sandboxed preferences:
 
 1. Open **System Settings → Privacy & Security → Full Disk Access**
 2. Click **+** and add your terminal app (e.g. `/Applications/Utilities/Terminal.app`),
@@ -74,6 +72,9 @@ settings are skipped:
 3. Quit and reopen the terminal app, the permission only applies to new processes
 
 Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
+
+`systemsetup` prints `### Error:-99 ... InternetServices.m` on current macOS
+even though the setting applies; check with `sudo systemsetup -gettimezone`.
 
 Then run this:
 
