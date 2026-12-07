@@ -96,6 +96,17 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 		$DOTZSH/macos/set-defaults.sh
 	fi
 
+	# Once Xcode.app exists every brew command fails until its license is accepted
+	accept_xcode_license () {
+		xcodeDeveloperDir=/Applications/Xcode.app/Contents/Developer
+		[ -d "$xcodeDeveloperDir" ] || return 0
+		DEVELOPER_DIR=$xcodeDeveloperDir xcodebuild -license check >/dev/null 2>&1 && return 0
+		echo "› accept Xcode license"
+		sudo DEVELOPER_DIR=$xcodeDeveloperDir xcodebuild -license accept
+	}
+
+	accept_xcode_license
+
 	# Upgrade homebrew
 	echo "› brew update"
 	brew update
@@ -103,8 +114,18 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 	echo "› brew upgrade"
 	brew upgrade --no-ask
 
+	# Homebrew refuses third-party taps until trusted; trust every tap the
+	# Brewfile names, via `tap 'a/b'` or a qualified `brew 'a/b/formula'`
+	echo "› brew trust"
+	sed -nE "s/^(tap|brew|cask) '([^/' ]+\/[^/' ]+)['\/].*/\2/p" $DOTZSH/Brewfile |
+		sort -u |
+		xargs brew trust --tap
+
 	echo "› brew bundle"
 	brew bundle --file $DOTZSH/Brewfile
+
+	# mas installs Xcode during the bundle on a fresh Mac
+	accept_xcode_license
 else
 	echo "› apt-get update"
 	if [ "$(id -u)" = "0" ]; then

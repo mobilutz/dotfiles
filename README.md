@@ -76,18 +76,7 @@ Granted it too late? Reopen the terminal and run `macos/set-defaults.sh` again.
 `systemsetup` prints `### Error:-99 ... InternetServices.m` on current macOS
 even though the setting applies; check with `sudo systemsetup -gettimezone`.
 
-Also on macOS, install Xcode and accept its license before bootstrapping.
-The `Brewfile` installs Xcode via `mas` too, but on a fresh Mac that comes
-too late: once Xcode is there, every `brew` command fails with
-`You have not agreed to the Xcode license` until the license is accepted.
-
-1. Sign in to the App Store (the `mas` entries in the `Brewfile` need it anyway)
-2. Install Xcode from the App Store
-3. Accept the license:
-
-   ```sh
-   sudo xcodebuild -license accept
-   ```
+Sign in to the App Store first, the `mas` entries in the `Brewfile` need it.
 
 Then run this:
 
@@ -97,16 +86,9 @@ cd ~/.dotfiles
 script/bootstrap
 ```
 
-Homebrew only loads formulae and casks from third-party taps you trust. On a
-fresh Mac `brew bundle` stops with `Refusing to load formula ... from untrusted
-tap`. Trust the taps the `Brewfile` uses, then run `dot` again:
-
-```sh
-brew trust --tap puma/puma heroku/brew github/gh darrylmorley/whatcable
-dot
-```
-
-When you add a tap to the `Brewfile`, add it to this list too.
+On macOS `dot` also accepts the Xcode license once `mas` has installed Xcode,
+and trusts every third-party tap the `Brewfile` names, so `brew bundle` can
+load them. You are asked for your password for both.
 
 This will symlink the appropriate files in `.dotfiles` to your home directory.
 Everything is configured and tweaked within `~/.dotfiles`.
