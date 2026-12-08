@@ -89,4 +89,15 @@ git -C "$PRIVATE" ls-files --cached --others --exclude-standard |
   done
 
 [ -d "$PRIVATE/.claude/plans" ] && link .claude/plans
+
+# Links whose private file was renamed or deleted
+find "$DOTFILES_ROOT" -path "$PRIVATE" -prune -o -path "$DOTFILES_ROOT/.git" -prune -o -type l -print |
+  while read -r dst
+  do
+    case "$(readlink "$dst")" in *private/*) ;; *) continue ;; esac
+    [ -e "$dst" ] && continue
+    rm "$dst"
+    rmdir "$(dirname "$dst")" 2>/dev/null || true
+    echo "  [ OK ] removed stale link ${dst#"$DOTFILES_ROOT"/}"
+  done
 exit 0
