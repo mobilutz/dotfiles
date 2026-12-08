@@ -13,6 +13,8 @@ LINKS="
 1password/agent.local.toml|.config/1Password/ssh/agent.toml
 aws/config.local|.aws/config
 openlogi/config.local.toml|.config/openlogi/config.toml
+vscode/settings.local.json|Library/Application Support/Code/User/settings.json
+vscode/keybindings.json|Library/Application Support/Code/User/keybindings.json
 "
 
 echo "$LINKS" | while IFS='|' read -r rel target
