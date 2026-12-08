@@ -74,6 +74,11 @@ fi
 echo "› git pull"
 git -C $DOTZSH pull
 
+# commit hooks that keep private material out of the public repo (and the
+# private repo's own, if it has any)
+git -C $DOTZSH config core.hooksPath .githooks
+[ -d "$DOTZSH/private/.githooks" ] && git -C $DOTZSH/private config core.hooksPath .githooks
+
 # Nested private repo (see script/link-private); absent on machines without it
 if [ -d "$DOTZSH/private/.git" ]; then
 	echo "› git pull (private)"

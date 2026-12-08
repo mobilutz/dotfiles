@@ -1,0 +1,43 @@
+#!/bin/sh
+#
+# Keeps private material out of this public repo. bin/dot sets
+# core.hooksPath=.githooks. Checks the staged changes for:
+# - *.local / *.local.* files and links into private/ (they belong in the
+#   private repo)
+# - any fixed string from private/git/public-denylist.local.txt (internal
+#   hosts, repo names, ...); the list lives in the private repo so it is not
+#   public itself. Without the private repo this check is skipped.
+
+root="$(git rev-parse --show-toplevel)"
+denylist="$root/private/git/public-denylist.local.txt"
+fail=0
+
+local_files="$(git diff --cached --name-only --diff-filter=AM | grep -E '\.local(\.|$)' | grep -vE '\.example$')"
+if [ -n "$local_files" ]; then
+  echo "pre-commit: private files staged, move them to the private repo:" >&2
+  echo "$local_files" | sed 's/^/  /' >&2
+  fail=1
+fi
+
+# links into the private repo (script/link-private puts them in this tree;
+# a private file without .local. in its name is not ignored)
+private_links="$(git diff --cached --name-only --diff-filter=AM -z | xargs -0 -I{} sh -c '[ -L "{}" ] && readlink "{}" | grep -q "private/" && echo "{}"')"
+if [ -n "$private_links" ]; then
+  echo "pre-commit: links into private/ staged, give the private file a .local. name instead:" >&2
+  echo "$private_links" | sed 's/^/  /' >&2
+  fail=1
+fi
+
+if [ -f "$denylist" ]; then
+  patterns="$(mktemp)"
+  grep -vE '^[[:space:]]*(#|$)' "$denylist" > "$patterns"
+  hits="$(git diff --cached -U0 --no-color | grep -E '^\+[^+]' | grep -i -F -f "$patterns")"
+  rm -f "$patterns"
+  if [ -n "$hits" ]; then
+    echo "pre-commit: staged lines contain entries from the private denylist:" >&2
+    echo "$hits" | cut -c1-160 | sed 's/^/  /' >&2
+    fail=1
+  fi
+fi
+
+exit $fail

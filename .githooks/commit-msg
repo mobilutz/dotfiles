@@ -1,0 +1,19 @@
+#!/bin/sh
+#
+# Same private denylist as pre-commit, applied to the commit message, so
+# internal references (issue links, hosts) stay out of the public history.
+
+root="$(git rev-parse --show-toplevel)"
+denylist="$root/private/git/public-denylist.local.txt"
+[ -f "$denylist" ] || exit 0
+
+patterns="$(mktemp)"
+grep -vE '^[[:space:]]*(#|$)' "$denylist" > "$patterns"
+hits="$(grep -vE '^#' "$1" | grep -i -F -f "$patterns")"
+rm -f "$patterns"
+
+if [ -n "$hits" ]; then
+  echo "commit-msg: message contains entries from the private denylist:" >&2
+  echo "$hits" | sed 's/^/  /' >&2
+  exit 1
+fi
