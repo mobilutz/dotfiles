@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No private files tracked
+        run: |
+          files="$(git ls-files | grep -E '\.local(\.|$)' | grep -vE '\.example$' || true)"
+          if [ -n "$files" ]; then
+            echo "Private *.local files are tracked:"; echo "$files"; exit 1
+          fi
+          links="$(git ls-files -s | awk '$1 == "120000" {print $4}' | while read -r f; do readlink "$f" | grep -q 'private/' && echo "$f"; done || true)"
+          if [ -n "$links" ]; then
+            echo "Links into private/ are tracked:"; echo "$links"; exit 1
+          fi
+
+      - name: Shell syntax and shellcheck (errors)
+        run: |
+          scripts="$(git ls-files | while read -r f; do
+            [ -f "$f" ] && head -1 "$f" | grep -qE '^#!.*\b(ba)?sh\b' && echo "$f"
+          done || true)"
+          echo "$scripts" | while read -r f; do bash -n "$f" || exit 1; done
+          echo "$scripts" | xargs shellcheck -S error
