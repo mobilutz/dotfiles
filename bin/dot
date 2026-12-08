@@ -177,6 +177,7 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 	# app settings imported once per Mac (the script remembers), also on Macs
 	# whose first run happened before the import existed
 	$DOTZSH/rectangle/install.darwin.sh
+	$DOTZSH/iterm2/install.darwin.sh
 else
 	echo "› apt-get update"
 	if [ "$(id -u)" = "0" ]; then
