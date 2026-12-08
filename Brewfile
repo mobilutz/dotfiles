@@ -79,6 +79,7 @@ cask 'brave-browser'
 # cask 'bruno' # Postman Alternative - 2026-10-15 not used
 # cask 'chatall' # Is not working
 cask 'cisdem-duplicate-finder'
+cask 'citrix-workspace'
 cask 'cleanmymac'
 cask 'claude'
 # claude-code -> use mise
