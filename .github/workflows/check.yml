@@ -26,6 +26,6 @@ jobs:
         run: |
           scripts="$(git ls-files | while read -r f; do
             [ -f "$f" ] && head -1 "$f" | grep -qE '^#!.*\b(ba)?sh\b' && echo "$f"
-          done)"
+          done || true)"
           echo "$scripts" | while read -r f; do bash -n "$f" || exit 1; done
           echo "$scripts" | xargs shellcheck -S error
