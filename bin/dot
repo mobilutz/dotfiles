@@ -82,7 +82,12 @@ git -C $DOTZSH config core.hooksPath .githooks
 # Nested private repo (see script/link-private); absent on machines without it
 if [ -d "$DOTZSH/private/.git" ]; then
 	echo "› git pull (private)"
-	git -C $DOTZSH/private pull
+	if ! git -C $DOTZSH/private pull; then
+		echo "Private pull failed. After a force-push (rewritten history), take the"
+		echo "new history and keep uncommitted changes, once local commits are safe:"
+		echo "  git -C ~/.dotfiles/private fetch && git -C ~/.dotfiles/private reset --keep origin/main"
+		exit 1
+	fi
 	$DOTZSH/script/link-private
 	# *.symlink files that arrived after bootstrap (e.g. with the private repo)
 	# get their ~/.name link; existing files and links are left alone
