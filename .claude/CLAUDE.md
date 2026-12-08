@@ -25,6 +25,8 @@ listed in `script/link-outside`. Private setup steps live in
 `private/<topic>/dot.local.sh`. Its own README covers the new-Mac steps.
 
 - Secrets are `op://` 1Password references, never values
+- The zsh loader sources linked private `*.zsh` too: a private helper library ends in something else (`ocp/lib.local.zsh.inc`)
+- A public file never has `.local.` in its name, it would be ignored (hence `com.user.dnsswitch.plist`)
 - `.githooks/` (set as `core.hooksPath` by `dot`) rejects private files, links
   into `private/` and strings from the private denylist; CI checks shell syntax
-- Git remotes: `origin` = github.com/mobilutz/dotfiles (all work), `upstream` = holman (read-only, never a PR target)
+- Git remotes: `origin` = github.com/mobilutz/dotfiles (all work), `upstream` = holman (read-only, never a PR target). `main` tracks `origin/main`, or `dot`'s `git pull` fails
