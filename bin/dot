@@ -32,6 +32,8 @@ displayUsageAndExit() {
 	echo "  -f, --force       Force initialization (not skipping setup)"
 	echo "  -e, --edit        Open dotfiles directory for editing"
 	echo "  -p, --pull-only   Only pull the repo, install nothing"
+	echo "  --done <step>     Tick a new-Mac guide step that can't be checked"
+	echo "  --new-mac-reset   Show the new-Mac guide again after it was done"
 	echo "  -h, --help        Show this help message and exit"
 	exit
 }
@@ -50,6 +52,12 @@ while test $# -gt 0; do
 			;;
 		"-p"|"--pull-only")
 			pullOnly=true
+			;;
+		"--done")
+			exec python3 "${dotfilesDirectory}/newmac/guide.py" --done "$2"
+			;;
+		"--new-mac-reset")
+			exec python3 "${dotfilesDirectory}/newmac/guide.py" --reset
 			;;
 		*)
 			echo "Invalid option: $1"
@@ -237,5 +245,14 @@ if [ "$DOTFILES_OS" = "darwin" ] && [ -d "$DOTZSH/private/.git" ]; then
 	$DOTZSH/macos/defaults-snapshot.darwin.sh "$DOTZSH/private/macos/defaults/$(scutil --get LocalHostName)"
 	if [ -n "$(git -C $DOTZSH/private status --porcelain -- macos/defaults)" ]; then
 		echo "  macOS settings changed: git -C ~/.dotfiles/private diff -- macos/defaults"
+	fi
+fi
+
+# New-Mac guide on the Desktop until every step is done (newmac/guide.py)
+if [ "$DOTFILES_OS" = "darwin" ]; then
+	if [ ${freshInstall} = 'true' ]; then
+		python3 $DOTZSH/newmac/guide.py --open
+	else
+		python3 $DOTZSH/newmac/guide.py
 	fi
 fi
