@@ -7,6 +7,7 @@ never comes back on this Mac.
 
   guide.py [--open]      check, write the page, print a one-line summary
   guide.py --done <id>   tick a step that can't be checked
+  guide.py --reset       show the guide again (forgets "all done" and the ticks)
 """
 import configparser
 import html
@@ -166,7 +167,14 @@ def main():
         with open(MANUAL, "a") as f:
             f.write(args[1] + "\n")
         args = []
+    if args[:1] == ["--reset"]:
+        for path in (DONE_ALL, MANUAL):
+            if os.path.exists(path):
+                os.remove(path)
+        args = ["--open"]
     if os.path.exists(DONE_ALL):
+        # Said out loud: a silent exit looked like "it does nothing" (MBPM5, 2026-12-09)
+        print("› New Mac: setup done (dot --new-mac-reset shows the guide again)")
         return
     host = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True).stdout.strip()
     folder = os.path.join(HOME, "Desktop", f"New Mac {host}")

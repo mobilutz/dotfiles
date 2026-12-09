@@ -33,6 +33,7 @@ displayUsageAndExit() {
 	echo "  -e, --edit        Open dotfiles directory for editing"
 	echo "  -p, --pull-only   Only pull the repo, install nothing"
 	echo "  --done <step>     Tick a new-Mac guide step that can't be checked"
+	echo "  --new-mac-reset   Show the new-Mac guide again after it was done"
 	echo "  -h, --help        Show this help message and exit"
 	exit
 }
@@ -54,6 +55,9 @@ while test $# -gt 0; do
 			;;
 		"--done")
 			exec python3 "${dotfilesDirectory}/newmac/guide.py" --done "$2"
+			;;
+		"--new-mac-reset")
+			exec python3 "${dotfilesDirectory}/newmac/guide.py" --reset
 			;;
 		*)
 			echo "Invalid option: $1"
