@@ -60,11 +60,9 @@ def status(step, fda, ticked):
         return "nofda"
     try:
         ok = subprocess.run(["sh", "-c", check], stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL, timeout=20).returncode == 0
+                            stderr=subprocess.DEVNULL, timeout=90).returncode == 0
     except subprocess.TimeoutExpired:
         ok = False
-    if not ok and step.get("manual") == "yes" and step["id"] in ticked:
-        ok = True
     return "done" if ok else "open"
 
 
@@ -85,7 +83,7 @@ def render(steps, host):
         if s.get("copy"):
             buttons.append(f'<button class=btn onclick="copy(this)" data-cmd="{esc(s["copy"], quote=True)}">'
                            f'Copy <code>{esc(s["copy"])}</code></button>')
-        if not s.get("check") or s.get("manual") == "yes":
+        if not s.get("check"):
             cmd = f"dot --done {s['id']}"
             buttons.append(f'<button class="btn quiet" onclick="copy(this)" data-cmd="{cmd}">'
                            f'Done? Copy <code>{cmd}</code></button>')
