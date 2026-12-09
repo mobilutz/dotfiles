@@ -57,6 +57,7 @@ brew 'postgresql' # needed for ruby pg gem install
 brew 'puma/puma/puma-dev'
 # brew 'rbenv' # -> use mise
 brew 'rclone'
+brew 'ripgrep'
 brew 'semgrep' # https://semgrep.dev/
 brew 'shpotify'
 brew 'sleepwatcher'
