@@ -16,6 +16,7 @@ brew 'blueutil'
 brew 'coreutils'
 # brew 'deno' # -> use mise
 # brew 'docker' # Docker cask is enough!!!
+brew 'dockutil' # Dock pins from dock/apps.txt
 brew 'duti' # assigns default apps to file types
 brew 'esphome'
 brew 'esptool'

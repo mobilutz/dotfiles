@@ -1,0 +1,13 @@
+# Dock pins, left to right, set by dock/install.darwin.sh once per Mac.
+# One app path per line; "spacer" adds a gap. "others:" lines go to the right
+# side, next to the Trash ($HOME is expanded).
+/Applications/FMail3.app
+/Applications/Path Finder.app
+/Applications/Marta.app
+/Applications/Microsoft Teams.app
+/Applications/Visual Studio Code.app
+/Applications/ExifRenamer.app
+spacer
+/System/Applications/Home.app
+/Applications/Microsoft Outlook.app
+others: $HOME/Downloads
