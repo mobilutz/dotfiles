@@ -2,45 +2,113 @@
 #
 # Links private files (linked into this tree by script/link-private) to the
 # places outside the dotfiles where their apps expect them. bin/dot runs this
-# right after link-private. A missing source is skipped (no private repo yet);
-# a real file at the target is replaced only when it is identical, otherwise
-# the script prints a diff hint and leaves it alone.
+# right after link-private. A missing source is skipped (no private repo yet).
+#
+# What happens to a target depends on whether this Mac had it linked before
+# (one line per target in $STATE):
+# - first time: a missing or identical target is linked; a different file or
+#   folder is moved aside to <target>.pre-dotfiles-<time> and then linked, and
+#   for JSON targets the top-level keys only the old file had are listed
+# - later: a missing link is restored; a real file or folder where the link
+#   was (an app or update replaced it, it may hold newer changes) is never
+#   replaced silently: dot warns, and asks in a terminal (default: skip)
 
 DOTFILES_ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
+STATE="$HOME/.local/state/dotfiles/linked-outside"
 
-# <file in this tree>|<target, relative to $HOME>
+# <file or folder in this tree>|<target, relative to $HOME>
 LINKS="
 1password/agent.local.toml|.config/1Password/ssh/agent.toml
 aws/config.local|.aws/config
 openlogi/config.local.toml|.config/openlogi/config.toml
 vscode/settings.local.json|Library/Application Support/Code/User/settings.json
 vscode/keybindings.json|Library/Application Support/Code/User/keybindings.json
+private/puma-dev/apps.local|.puma-dev
 "
+
+mkdir -p "$(dirname "$STATE")"
+touch "$STATE"
+
+# Top-level keys of JSON/JSONC file $1 that $2 lacks; silent when unparsable
+keys_only_in () {
+  python3 -I - "$1" "$2" <<'EOF' 2>/dev/null
+import json, re, sys
+def load(p):
+    s = open(p).read()
+    s = re.sub(r'^\s*//.*$', '', s, flags=re.M)
+    s = re.sub(r',(\s*[}\]])', r'\1', s)
+    d = json.loads(s)
+    return d if isinstance(d, dict) else {}
+old, new = load(sys.argv[1]), load(sys.argv[2])
+for k in sorted(set(old) - set(new)):
+    print("      " + k)
+EOF
+}
+
+backup_and_link () {
+  backup="$dst.pre-dotfiles-$(date +%Y%m%d-%H%M%S)"
+  mv "$dst" "$backup"
+  ln -sfn "$src" "$dst"
+  echo "  [ OK ] linked ~/$target (old one kept as $(basename "$backup"))"
+  case "$target" in
+    *.json)
+      missing="$(keys_only_in "$backup" "$src")"
+      if [ -n "$missing" ]; then
+        echo "    keys only in the old file, add them to $rel if wanted:"
+        echo "$missing"
+      fi
+      ;;
+  esac
+}
 
 echo "$LINKS" | while IFS='|' read -r rel target
 do
   [ -n "$rel" ] || continue
   src="$DOTFILES_ROOT/$rel"
   dst="$HOME/$target"
-
   [ -e "$src" ] || continue
 
-  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]
-  then
+  linked_before=false
+  grep -qxF "$target" "$STATE" && linked_before=true
+  record () { $linked_before || echo "$target" >> "$STATE"; }
+
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+    record
     continue
   fi
 
-  if [ -e "$dst" ] || [ -L "$dst" ]
-  then
-    if ! cmp -s "$dst" "$src"
-    then
-      echo "  [WARN] ~/$target differs from $rel, compare: diff $dst $src"
-      continue
+  if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+    parent="$(dirname "$dst")"
+    if [ ! -d "$parent" ]; then
+      mkdir -p "$parent"
+      chmod 700 "$parent"
     fi
+    ln -sfn "$src" "$dst"
+    echo "  [ OK ] linked ~/$target"
+    record
+    continue
   fi
 
-  mkdir -p "$(dirname "$dst")"
-  chmod 700 "$(dirname "$dst")"
-  ln -sfn "$src" "$dst"
-  echo "  [ OK ] linked ~/$target"
+  if ! $linked_before; then
+    if [ -f "$dst" ] && [ ! -L "$dst" ] && cmp -s "$dst" "$src"; then
+      ln -sfn "$src" "$dst"
+      echo "  [ OK ] linked ~/$target"
+    else
+      backup_and_link
+    fi
+    record
+    continue
+  fi
+
+  echo "  [WARN] ~/$target was linked before and is now a real file or folder (an app may have replaced the link)"
+  echo "         compare: diff -r \"$dst\" \"$src\""
+  # stdin is the LINKS pipe here, so ask on the terminal itself when there is one
+  if [ -t 1 ] && (: < /dev/tty) 2>/dev/null; then
+    printf "         [b]ackup and relink, [s]kip? [s] "
+    read -r answer < /dev/tty
+    case "$answer" in
+      b|B) backup_and_link ;;
+      *) echo "         skipped" ;;
+    esac
+  fi
 done
