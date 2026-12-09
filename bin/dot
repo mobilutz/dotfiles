@@ -189,6 +189,7 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 	$DOTZSH/rectangle/install.darwin.sh
 	$DOTZSH/vscode/install.darwin.sh
 	$DOTZSH/puma-dev/install.darwin.sh
+	$DOTZSH/alfred/install.darwin.sh
 	$DOTZSH/iterm2/install.darwin.sh
 else
 	echo "› apt-get update"
