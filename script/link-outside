@@ -1,7 +1,7 @@
 #!/bin/sh
 #
-# Links private files (linked into this tree by script/link-private) to the
-# places outside the dotfiles where their apps expect them. bin/dot runs this
+# Links files of this tree (private ones arrive via script/link-private) to
+# the places outside the dotfiles where their apps expect them. bin/dot runs this
 # right after link-private. A missing source is skipped (no private repo yet).
 #
 # What happens to a target depends on whether this Mac had it linked before
@@ -24,6 +24,12 @@ openlogi/config.local.toml|.config/openlogi/config.toml
 vscode/settings.local.json|Library/Application Support/Code/User/settings.json
 vscode/keybindings.json|Library/Application Support/Code/User/keybindings.json
 private/puma-dev/apps.local|.puma-dev
+claude/settings.local.json|.claude/settings.json
+claude/CLAUDE.md|.claude/CLAUDE.md
+claude/statusline-command.sh|.claude/statusline-command.sh
+claude/agents|.claude/agents
+claude/hooks|.claude/hooks
+claude/rules|.claude/rules
 "
 
 mkdir -p "$(dirname "$STATE")"
