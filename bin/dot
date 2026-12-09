@@ -187,6 +187,7 @@ if [ "$DOTFILES_OS" = "darwin" ]; then
 	# app settings imported once per Mac (the script remembers), also on Macs
 	# whose first run happened before the import existed
 	$DOTZSH/rectangle/install.darwin.sh
+	$DOTZSH/dock/install.darwin.sh
 	$DOTZSH/vscode/install.darwin.sh
 	$DOTZSH/puma-dev/install.darwin.sh
 	$DOTZSH/alfred/install.darwin.sh
