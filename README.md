@@ -93,10 +93,10 @@ filename says who it is for and `ls`/`grep` can find it.
 
 **After**
 
-- [ ] 1Password: sign in, **Settings → Developer → Set up the SSH Agent** (key names: yes, edit SSH config: no) and **Integrate with 1Password CLI**
-- [ ] New terminal: `ssh-add -l` lists your keys
-- [ ] Clone the private repo into `~/.dotfiles/private`, then run `dot`
-- [ ] Import GPG signing keys (see the private repo's README)
+- [ ] Work through **New Mac <hostname>** on your Desktop: dot opens it after
+  the first run, checks every step on each run (1Password, private repo,
+  accounts, ...) and removes it once all are done. Steps that can't be
+  checked are ticked with `dot --done <step>`
 
 ### good to know
 
@@ -135,7 +135,7 @@ linked to `ssh/config.darwin`, which sends every host to the 1Password SSH
 agent and includes the host entries from the private repo
 (`ssh/config.local`). zsh points `SSH_AUTH_SOCK` at the same agent.
 
-New Mac: see the **After** steps in the install checklist.
+New Mac: the guide on the Desktop (`newmac/`) lists the private steps too.
 
 ## bugs
 
