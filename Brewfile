@@ -113,9 +113,9 @@ cask 'knockknock'
 # cask 'logitune' # is the an open source solution???
 # cask 'macdown' # Deprecated
 cask 'macmediakeyforwarder' # Music button on keyboard handling
-# cask 'maczip' # 2026-12-07 download 404, Homebrew cask outdated
+# cask 'maczip' # 2026-12-10 download still 404 (MacZip_V2.4.dmg), Homebrew cask outdated; install by hand from ezip.awehunt.com
 cask 'marta' # Two-pane file manager, config in marta/ topic
-# cask 'michaelvillar-timer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
+# cask 'michaelvillar-timer' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check (still on 2026-12-10); install by hand from github.com/michaelvillar/timer-app
 cask 'microsoft-auto-update'
 cask 'microsoft-copilot'
 cask 'microsoft-excel'
