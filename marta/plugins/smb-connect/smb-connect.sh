@@ -38,11 +38,12 @@ fi
 
 # ---------- 2. list shares ----------
 # List shares without asking: first through an existing session to the server
-# (smbutil reuses it), then with the password Finder saved in the Keychain.
+# (smbutil reuses it), then with the password Finder saved in the Keychain,
+# then with the one in 1Password.
 list_silently() {  # list_silently user → sets $listing
   local pass
   listing=$(smbutil view -N "//$(urlencode "$1")@$HOST" 2>/dev/null) && return
-  pass=$(keychain_password "$HOST" "$1") || return 1
+  pass=$(keychain_password "$HOST" "$1") || pass=$(onepassword_password "$HOST" "$1") || return 1
   listing=$(smbutil view -N "//$(urlencode "$1"):$(urlencode "$pass")@$HOST" 2>/dev/null)
 }
 

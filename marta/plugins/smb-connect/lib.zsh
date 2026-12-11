@@ -151,6 +151,31 @@ keychain_password() {  # keychain_password host user
   return 1
 }
 
+# Password from a 1Password Login item that has the website smb://<host> and
+# the given username, searched in every signed-in account (Touch ID prompt).
+OP=/opt/homebrew/bin/op
+onepassword_password() {  # onepassword_password host user
+  local account id
+  [[ -x $OP ]] || return 1
+  for account in ${(f)"$("$OP" account list --format json 2>/dev/null |
+      /usr/bin/python3 -I -c 'import json,sys; [print(a["url"]) for a in json.load(sys.stdin)]')"}; do
+    id=$("$OP" item list --account "$account" --categories Login --format json 2>/dev/null |
+      /usr/bin/python3 -I -c '
+import json, sys
+from urllib.parse import urlsplit
+host, user = sys.argv[1].rstrip(".").lower(), sys.argv[2]
+for item in json.load(sys.stdin):
+    hosts = {(urlsplit(u.get("href", "")).hostname or "").rstrip(".")
+             for u in item.get("urls", []) if u.get("href", "").lower().startswith("smb://")}
+    if host in hosts and item.get("additional_information") == user:
+        print(item["id"]); break
+' "$1" "$2" 2>/dev/null)
+    [[ -n $id ]] || continue
+    "$OP" item get "$id" --account "$account" --fields label=password --reveal 2>/dev/null && return
+  done
+  return 1
+}
+
 # ---------- remembered users ----------
 
 remembered_user() {

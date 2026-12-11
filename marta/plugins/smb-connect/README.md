@@ -25,6 +25,13 @@ marta/install.darwin.sh   # also run by `dot`
 Restart Marta, then run the actions from ⌘⇧P, or with the hotkeys set in
 `marta/conf.marco`: ⌘⇧K connect, ⌘⇧D disconnect.
 
+## Passwords
+
+Listing shares tries, in order: an existing session to the server, the password
+Finder saved in the Keychain, then 1Password (`op`, Touch ID): a Login item with the
+website `smb://<host>` (the Bonjour name, e.g. `smb://NAS.local`) and the same
+username. Only when none of these works does the plugin ask.
+
 ## Cache
 
 `~/Library/Caches/net.lengemann.smbconnect/` holds:
