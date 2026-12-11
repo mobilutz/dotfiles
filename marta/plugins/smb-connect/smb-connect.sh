@@ -83,7 +83,9 @@ SHARE=${SHARE_OF[$choice]}
 MP=$(find_mount "$HOST" "$SHARE")
 if [[ -z $MP ]]; then
   URL="smb://$(urlencode "$SMBUSER")@$HOST/$(urlencode "$SHARE")"
-  open -g "$URL" || die "macOS could not open $URL"
+  # "mount volume" instead of `open smb://…`: open hands the URL to Finder,
+  # which then shows a window of the share next to Marta
+  osascript -e 'on run argv' -e 'mount volume (item 1 of argv)' -e 'end run' "$URL" >/dev/null 2>&1 &!
   for i in {1..60}; do
     MP=$(find_mount "$HOST" "$SHARE" any); [[ -n $MP ]] && break
     sleep 1
