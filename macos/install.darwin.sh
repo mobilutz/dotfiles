@@ -16,7 +16,7 @@ fi
 # One line per handler: bundle id followed by the extensions and UTIs it should
 # own. Comment a line out instead of deleting it to keep the history readable.
 DEFAULT_HANDLERS=(
-  "com.zettlr.app .md .markdown .mdown net.daringfireball.markdown"
+  "app.cyan.markedit .md .markdown .mdown net.daringfireball.markdown"
   # Shell scripts open in an editor on purpose: with a terminal as the handler
   # a double click in Finder runs the script instead of showing it.
   "com.microsoft.VSCode .sh .zsh .bash .command public.shell-script"
@@ -42,3 +42,10 @@ for handler in "${DEFAULT_HANDLERS[@]}"; do
 
   echo "  ✓ $bundle_id owns: $types"
 done
+
+# "Show in Finder" / reveal opens Marta. Folders themselves stay with Finder:
+# macOS refuses Marta as public.folder handler (duti error -50).
+if [ -d /Applications/Marta.app ]; then
+  defaults write -g NSFileViewer -string org.yanex.marta
+  echo "  ✓ org.yanex.marta is the file viewer (reveal)"
+fi
