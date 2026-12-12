@@ -91,8 +91,6 @@ cask 'cyberduck'
 cask 'displaylink'
 cask 'docker-desktop'
 cask 'domzilla-caffeine'
-cask 'dropbox'
-cask 'evernote'
 cask 'exifrenamer'
 cask 'figma'
 # cask 'filemon' # 2026-09-01 disabled by Homebrew, fails Gatekeeper check
