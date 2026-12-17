@@ -102,6 +102,7 @@ cask 'font-meslo-lg-nerd-font'
 cask 'github'
 cask 'gpg-suite-no-mail'
 # cask 'hermes-desktop'
+cask 'handy' # Speech to text, github.com/cjpais/handy
 cask 'hiddenbar'
 cask 'httpie-desktop'
 cask 'istat-menus'
