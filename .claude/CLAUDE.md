@@ -5,7 +5,7 @@ Pi OS. Each top-level directory is a topic. Review rules: `CODING_STANDARDS.md`.
 
 ## Topic convention
 
-- `topic/*.zsh`: sourced into zsh; `path.zsh` first, `completion.zsh` last (order in `zsh/zshrc.symlink`)
+- `topic/*.zsh`: sourced into zsh; `path.zsh` first, `completion.zsh` last (order in `zsh/zshrc`; `~/.zshrc` is a local one-line stub that sources it)
 - `topic/*.symlink`: linked to `~/.<name>` (`git/gitconfig.symlink` → `~/.gitconfig`)
 - `topic/install.sh`: run by `script/install` on a fresh install only
 - OS segment restricts a file: `*.darwin.zsh`, `install.linux.sh`, `foo.darwin.symlink` (still `~/.foo`). Prefer a new OS-suffixed file over a `uname` guard. `$DOTFILES_OS` is `darwin` or `linux`

@@ -1,7 +1,7 @@
 # Everything here needs Homebrew, so it only loads on macOS.
 # Note: zsh-syntax-highlighting is deliberately NOT sourced here - it wraps the
 # ZLE widgets that exist at source time, so it stays at the very end of
-# zsh/zshrc.symlink.
+# zsh/zshrc.
 
 # BREW_PREFIX=$(brew --prefix) is correct but forks on every shell start
 export BREW_PREFIX=/opt/homebrew

@@ -253,10 +253,41 @@ setup_login_shell () {
   fi
 }
 
+# ~/.zshrc is a small local file that sources zsh/zshrc, not a symlink into
+# this repo: installers (Postman, sdkman, ...) append to ~/.zshrc, and through a
+# symlink their machine-specific lines ended up committed here.
+setup_zshrc () {
+  local stub_line='source "$HOME/.dotfiles/zsh/zshrc"'
+
+  if [ -f "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ] && grep -qxF "$stub_line" "$HOME/.zshrc"
+  then
+    return
+  fi
+
+  info 'setup ~/.zshrc'
+
+  if [ -L "$HOME/.zshrc" ]
+  then
+    rm "$HOME/.zshrc"
+  elif [ -e "$HOME/.zshrc" ]
+  then
+    mv "$HOME/.zshrc" "$HOME/.zshrc.backup"
+    warn "moved ~/.zshrc to ~/.zshrc.backup"
+  fi
+
+  cat > "$HOME/.zshrc" <<STUB
+# Machine-local. The shared config is ~/.dotfiles/zsh/zshrc; installers may
+# append below, and those lines stay on this machine.
+$stub_line
+STUB
+
+  success '~/.zshrc'
+}
+
 setup_oh_my_zsh () {
   info 'setup oh-my-zsh'
 
-  # zshrc.symlink is useless without the framework, and on a fresh Pi nothing
+  # zsh/zshrc is useless without the framework, and on a fresh Pi nothing
   # else installs it. --keep-zshrc so the installer leaves our ~/.zshrc alone.
   if [ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]
   then
@@ -282,6 +313,8 @@ link_private
 setup_gitconfig
 install_packages
 setup_login_shell
+# Before oh-my-zsh: its installer writes a template ~/.zshrc when none exists
+setup_zshrc
 setup_oh_my_zsh
 setup_vim
 install_dotfiles
